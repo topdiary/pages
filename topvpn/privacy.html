@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopVPN — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --card: #16171a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 64px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 28px 0 8px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #d1d5db;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge"><span class="dot"></span>Zero Data Collection</div>
+    <h1>TopVPN Privacy Policy</h1>
+    <div class="updated">Effective Date: December 17, 2026</div>
+
+    <p>TopVPN is a native macOS VPN client designed to run entirely on your device. We believe network security tools should collect <strong>zero</strong> personal data.</p>
+
+    <h2>1. No Data Collected</h2>
+    <p>TopVPN does not collect, transmit, store on external servers, or share any personal information, browsing activity, DNS queries, IP addresses, analytics, crash reports, or VPN configuration files.</p>
+    <ul>
+      <li><strong>No user accounts:</strong> TopVPN requires no sign-up, email address, or cloud sync.</li>
+      <li><strong>No analytics or trackers:</strong> TopVPN embeds zero third-party analytics SDKs or telemetry services.</li>
+    </ul>
+
+    <h2>2. Local Storage &amp; macOS Keychain</h2>
+    <ul>
+      <li><strong>Configuration profiles:</strong> Imported <code>.ovpn</code> profiles and routing preferences stay locally inside TopVPN's application container on your Mac.</li>
+      <li><strong>Credentials &amp; 2FA secrets:</strong> Saved VPN passwords and TOTP secrets are stored exclusively in Apple's encrypted <strong>macOS Keychain</strong> on your device.</li>
+    </ul>
+
+    <h2>3. Direct Network Connections</h2>
+    <p>TopVPN establishes connections solely to the VPN server endpoints specified in your own imported configuration profiles. TopVPN does not operate intermediate proxy servers and never logs or inspects your network traffic.</p>
+
+    <footer>
+      Copyright &copy; 2026 Suwat Saegauy. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
