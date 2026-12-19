@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopVPN — Support &amp; Help Center</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --card: #16171a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --link: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 64px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #d1d5db;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 8px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contact-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge"><span class="dot"></span>Native macOS VPN Client</div>
+    <h1>TopVPN Support</h1>
+    <div class="subtitle">Fast, effortless .ovpn tunnel management for macOS with Menu Bar control &amp; built-in 2FA Auto-TOTP.</div>
+
+    <h2>Quick Start Guide</h2>
+    <ul>
+      <li><strong>Import a Profile:</strong> Click <code>+</code> in the sidebar (or press <code>Cmd+O</code>) and choose any standard <code>.ovpn</code> configuration file.</li>
+      <li><strong>One-Click Connect:</strong> Toggle any profile from the main window or the TopVPN Menu Bar icon. On first connect, click <em>Allow</em> when macOS asks permission to add VPN configurations.</li>
+      <li><strong>2FA / Auto-TOTP Setup:</strong> Open a profile's Authentication card, select <strong>Auto TOTP</strong>, and save your Base32 secret securely in macOS Keychain for automatic 6-digit code attachment.</li>
+      <li><strong>Split Tunneling &amp; Custom Routes:</strong> Choose <em>Smart</em>, <em>Split Tunnel</em>, or <em>Full Tunnel</em> per profile and add custom CIDR subnets (e.g., <code>10.50.0.0/16</code>) as needed.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <ul>
+      <li><strong>Where are my passwords and TOTP secrets stored?</strong><br />Exclusively inside Apple's encrypted macOS Keychain on your Mac. TopVPN has no cloud accounts and collects zero telemetry.</li>
+      <li><strong>Does TopVPN provide VPN servers?</strong><br />No. TopVPN is a Bring-Your-Own-Configuration (<code>.ovpn</code>) client designed for your company, cloud, or self-hosted VPN endpoints.</li>
+      <li><strong>What happens when my Mac wakes from sleep or changes Wi-Fi?</strong><br />TopVPN monitors network transitions and automatically recovers active tunnels upon wake or interface handoff.</li>
+    </ul>
+
+    <div class="contact-box">
+      <strong>Need Help or Have Feedback?</strong>
+      <p style="margin: 6px 0 0;">Email support directly at <a href="mailto:club-z@hotmail.com">club-z@hotmail.com</a>. We typically respond within 1-2 business days.</p>
+    </div>
+
+    <footer>
+      <span>Copyright &copy; 2026 Suwat Saegauy. All rights reserved.</span>
+      <span><a href="./privacy.html">Privacy Policy</a></span>
+    </footer>
+  </main>
+</body>
+</html>
