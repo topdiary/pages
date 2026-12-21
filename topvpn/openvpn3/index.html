@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopVPN: OpenVPN 3 Core Source Code</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --card: #16171a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --link: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 64px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #d1d5db;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 8px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contact-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge"><span class="dot"></span>Open Source</div>
+    <h1>OpenVPN 3 Core in TopVPN</h1>
+    <div class="subtitle">Where to get the source code of OpenVPN 3 Core as it ships in TopVPN for the Mac App Store.</div>
+
+    <h2>Version and license</h2>
+    <p>TopVPN for the Mac App Store includes OpenVPN 3 Core 3.11.8. OpenVPN 3 Core is offered under the Mozilla Public License 2.0 or the GNU Affero General Public License 3.0, and TopVPN uses it under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>.</p>
+
+    <h2>Source code</h2>
+    <ul>
+      <li><strong>Upstream release:</strong> <a href="https://github.com/OpenVPN/openvpn3/tree/release/3.11.8">github.com/OpenVPN/openvpn3</a>, tag <code>release/3.11.8</code>, commit <code>4f3bdef73245d4ee9e8216c5d65baccc9568f6ef</code>.</li>
+      <li><strong>TopVPN changes:</strong> <a href="./openvpn3-3.11.8-openssl4.patch">openvpn3-3.11.8-openssl4.patch</a>. It is the only change TopVPN makes to OpenVPN 3 Core.</li>
+    </ul>
+
+    <h2>What the patch changes</h2>
+    <p>OpenSSL 4 returns <code>const</code> pointers from several X.509 functions and hides the fields of <code>ASN1_STRING</code>. The patch adds <code>const</code> to the variables that hold those pointers and reads <code>ASN1_STRING</code> through its accessor functions, so the core builds against OpenSSL 4. The core works the same as upstream. Modified files:</p>
+    <ul>
+      <li><code>openvpn/openssl/pki/x509certinfo.hpp</code></li>
+      <li><code>openvpn/openssl/ssl/sslctx.hpp</code></li>
+    </ul>
+
+    <h2>Reproduce the modified source</h2>
+    <p>Run these commands to get the exact source tree TopVPN builds:</p>
+    <ul>
+      <li><code>git clone --branch release/3.11.8 https://github.com/OpenVPN/openvpn3.git</code></li>
+      <li><code>cd openvpn3 &amp;&amp; git apply ../openvpn3-3.11.8-openssl4.patch</code></li>
+    </ul>
+
+    <div class="contact-box">
+      <strong>Questions</strong>
+      <p style="margin: 6px 0 0;">Email <a href="mailto:topinbox@mail.grokbot.com">topinbox@mail.grokbot.com</a>.</p>
+    </div>
+
+    <footer>
+      <span><a href="../">TopVPN Support</a></span>
+      <span><a href="../privacy.html">Privacy Policy</a></span>
+    </footer>
+  </main>
+</body>
+</html>
